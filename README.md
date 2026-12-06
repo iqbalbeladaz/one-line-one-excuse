@@ -45,6 +45,12 @@ no network, no clock.
 node main.ts   # writes /output/entry.txt (Node 22, stdlib only, no network)
 ```
 
+The program verifies itself on every run: it reads the file back,
+requires byte identity with the scored line, locks the length at
+exactly 120 Unicode code points (inside the 1–200 gate), and rejects
+any newline or surrounding whitespace — so the submitted text cannot
+drift silently from the line that won the candidate scoring.
+
 ## Candidates
 
 24 candidate lines were written and scored against the judge's five
